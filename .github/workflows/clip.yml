@@ -1,0 +1,26 @@
+name: URL to 3 Viral Clips
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: 'Paste Video URL (YouTube, Twitch, Kick, Google Drive)'
+        required: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -U yt-dlp faster-whisper opencv-python-headless google-genai
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VIDEO_URL: ${{ github.event.inputs.video_url }}
+        run: python3 clipper_engine.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PRO-MAX-Viral-Clips
+          path: output_clips/
