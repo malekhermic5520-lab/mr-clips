@@ -44,7 +44,7 @@ def download_zero_cookies(url, out_path="source.mp4"):
 
     for client_type in ["ios,tv_embedded", "mweb,android", "default"]:
         try:
-            cmd = ["yt-dlp", "-f", "best[height<=1080][ext=mp4]/best[ext=mp4]/best", "-o", out_path]
+            cmd = ["yt-dlp", "--js-runtimes", "node", "-f", "best[height<=1080][ext=mp4]/best[ext=mp4]/best", "-o", out_path]
             if client_type != "default":
                 cmd.extend(["--extractor-args", f"youtube:player_client={client_type}"])
             cmd.append(url)
@@ -76,7 +76,7 @@ def fmt_ass_time(sec):
     return f"{h_t}:{m_t:02d}:{s_t:02d}.{cs:02d}"
 
 os.makedirs("output_clips", exist_ok=True)
-print("1. Downloading video (Zero Cookies):", target_url)
+print("1. Downloading video (Zero Cookies + NodeJS):", target_url)
 download_zero_cookies(target_url, "source.mp4")
 
 print("2. Transcribing with Whisper Small AI...")
@@ -204,3 +204,4 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 with open("output_clips/Titles_And_Descriptions.txt", "w", encoding="utf-8") as f:
     f.write("\n".join(summary))
 print("DONE! All 3 PRO MAX Viral Shorts ready for download!")
+
