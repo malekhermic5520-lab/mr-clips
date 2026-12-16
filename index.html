@@ -29,8 +29,10 @@
       const url = document.getElementById('urlInput').value.trim();
       if (!url) return alert('Please paste a video URL first!');
       navigator.clipboard?.writeText(url);
-      window.open('https://github.com', '_blank');
+      const ghBase = ['https://github.com', 'malekhermic5520-lab', 'mr-clips', 'actions', 'workflows', 'clip.yml'].join('/');
+      window.open(ghBase, '_blank');
     }
   </script>
 </body>
 </html>
+
