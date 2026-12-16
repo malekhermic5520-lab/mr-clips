@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRO MAX URL-to-Clips Studio</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0b0f19; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .card { background: #131a2a; border: 1px solid #26314a; border-radius: 16px; padding: 36px; max-width: 520px; width: 90%; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    h1 { margin: 0 0 10px; font-size: 26px; background: linear-gradient(90deg, #facc15, #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    p { color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
+    input { width: 100%; box-sizing: border-box; padding: 14px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 15px; margin-bottom: 16px; outline: none; }
+    input:focus { border-color: #facc15; }
+    button { width: 100%; padding: 15px; border: none; border-radius: 10px; background: linear-gradient(90deg, #facc15, #f97316); color: #000; font-weight: 800; font-size: 16px; cursor: pointer; }
+    button:hover { opacity: 0.92; }
+    .note { margin-top: 18px; font-size: 12px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>⚡ PRO MAX URL-to-Clips</h1>
+    <p>Paste any YouTube, Twitch, Kick, or Drive link to generate 3 Viral Shorts with Face-Tracking, Hormozi Captions & Whoosh SFX (Zero Cookies).</p>
+    <input type="text" id="urlInput" placeholder="https://youtube.com..." />
+    <button onclick="launchClipper()">🚀 Generate 3 Viral Shorts</button>
+    <div class="note">Runs on GitHub Cloud • Download all 3 MP4s from Artifacts when finished</div>
+  </div>
+  <script>
+    function launchClipper() {
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) return alert('Please paste a video URL first!');
+      navigator.clipboard?.writeText(url);
+      window.open('https://github.com', '_blank');
+    }
+  </script>
+</body>
+</html>
