@@ -14,8 +14,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install -U yt-dlp faster-whisper opencv-python-headless google-genai
+      - run: pip install -U yt-dlp bgutil-ytdlp-pot-provider faster-whisper opencv-python-headless google-genai
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           VIDEO_URL: ${{ github.event.inputs.video_url }}
@@ -24,3 +27,4 @@ jobs:
         with:
           name: PRO-MAX-Viral-Clips
           path: output_clips/
+
